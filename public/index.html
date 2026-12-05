@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Learning Companion: Binary Search Tutor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Pinned Top Problem & Concept Card -->
+      <header class="problem-card" aria-label="Binary Search Concept and Practice Problem">
+        <div class="problem-header">
+          <div>
+            <p class="eyebrow">AI Learning Companion</p>
+            <h1>Binary Search Tutor</h1>
+          </div>
+          <div class="status-pills" aria-live="polite">
+            <span class="pill" id="turn-pill">Turns: 0 / 3</span>
+            <span class="pill" id="hint-pill">Hints: 0 / 2</span>
+            <span class="pill pill-clarification hidden" id="clarification-pill">Clarification Used (Max 1 Hint)</span>
+            <span class="pill pill-status active" id="status-pill">Active</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="array-section">
+            <div class="section-label">
+              <span>Sorted Array (0-indexed)</span>
+              <span class="target-badge">Target: <strong>31</strong></span>
+            </div>
+            <div class="array-strip" id="array-strip" role="list" aria-label="Sorted array elements with 0-based indices"></div>
+          </div>
+
+          <div class="rules-section">
+            <div class="section-label">Rules &amp; Task</div>
+            <p class="rules-code">
+              <code>low = 0</code>, <code>high = 8</code>;
+              <code>mid = floor((low + high) / 2)</code>;
+              if <code>arr[mid] &lt; target</code> &rarr; <code>low = mid + 1</code>;
+              if <code>arr[mid] &gt; target</code> &rarr; <code>high = mid - 1</code>.
+            </p>
+            <p class="task-prompt">
+              Trace how binary search finds <strong>31</strong>: show each step (<code>low</code>, <code>high</code>, <code>mid</code>, <code>arr[mid]</code>) and state the final index and number of middle elements inspected.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Middle Scrollable Chat & Summary Area -->
+      <main class="chat-stage" id="chat-stage">
+        <div class="chat-history" id="chat-history" aria-live="polite"></div>
+
+        <!-- Highlighted Summary Card (visible when status === 'completed') -->
+        <section class="summary-card hidden" id="summary-card" aria-label="Run Summary">
+          <div class="summary-header">
+            <div>
+              <p class="eyebrow">Run Summary</p>
+              <h2 id="summary-label-heading">Understanding Label</h2>
+            </div>
+            <span class="understanding-badge" id="understanding-badge">Getting Started</span>
+          </div>
+
+          <div class="summary-body">
+            <div class="summary-row">
+              <span class="summary-key">Evidence-Based Reason</span>
+              <p id="summary-reason"></p>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Next Step</span>
+              <p id="summary-next-step"></p>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" id="new-run-btn">
+              Start New Run
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Input Bar -->
+      <footer class="composer-bar">
+        <form id="tutor-form" class="composer-form">
+          <label for="learner-input" class="sr-only">Enter your binary search trace or question</label>
+          <textarea
+            id="learner-input"
+            rows="2"
+            placeholder="Enter your binary search trace for target 31 (or ask a clarifying question)..."
+            autocomplete="off"
+          ></textarea>
+          <div class="composer-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              Submit
+            </button>
+            <button type="button" class="btn btn-secondary" id="show-solution-btn">
+              Show Solution
+            </button>
+          </div>
+        </form>
+        <p class="composer-hint" id="composer-hint">
+          Press Enter to submit, Shift+Enter for a new line. Up to 3 turns per run.
+        </p>
+      </footer>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

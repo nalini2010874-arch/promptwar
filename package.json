@@ -1,0 +1,17 @@
+{
+  "name": "binary-search-tutor",
+  "version": "1.0.0",
+  "description": "AI Learning Companion: Binary Search Tutor with server-enforced state machine and Gemini 2.5 Flash",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
